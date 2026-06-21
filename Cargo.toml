@@ -1,0 +1,27 @@
+[package]
+name = "cnc-esp32p4"
+version = "0.1.0"
+authors = ["Miroslav Talasek <miroslav.talasek@gmail.com>"]
+edition = "2021"
+resolver = "2"
+rust-version = "1.82"
+
+[[bin]]
+name = "cnc-esp32p4"
+harness = false
+
+[dependencies]
+log = "0.4"
+anyhow = "1"
+
+esp-idf-svc = { version = "0.52", features = ["critical-section"] }
+esp-idf-hal = "0.46"
+esp-idf-sys = { version = "0.37", features = ["binstart"] }
+
+[build-dependencies]
+embuild = "0.33"
+
+[package.metadata.esp-idf-sys]
+extra_components = [
+    { remote_component = { name = "espressif/esp_lcd_st7701", version = "^2.0.2" }, bindings_header = "bindings.h", bindings_module = "lcd_st7701" },
+]
