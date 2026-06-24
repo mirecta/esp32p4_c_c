@@ -24,4 +24,7 @@ embuild = "0.33"
 [package.metadata.esp-idf-sys]
 extra_components = [
     { remote_component = { name = "espressif/esp_lcd_st7701", version = "^2.0.2" }, bindings_header = "bindings.h", bindings_module = "lcd_st7701" },
+    { remote_component = { name = "espressif/esp_hosted", version = "~2.0" } },
+    { remote_component = { name = "espressif/esp_wifi_remote", version = ">=0.10" } },
+    { component_dirs = ["components"] },
 ]

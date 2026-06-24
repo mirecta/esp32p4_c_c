@@ -322,6 +322,9 @@ target_include_directories(${COMPONENT_LIB} PRIVATE
 target_compile_options(${COMPONENT_LIB} PRIVATE
     # Force-include shim to fix FreeRTOS/game LIST_H guard collision (see file for details)
     -include "${CMAKE_CURRENT_SOURCE_DIR}/esp32_preinclude.h"
+    # Original C&C code casts table bytes to (char) expecting signed values (x86 default).
+    # Xtensa uses unsigned char by default, which inverts movement for directions > DIR_E.
+    -fsigned-char
     -Wno-error
     -Wno-narrowing
     -Wno-unused-parameter

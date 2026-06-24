@@ -6,6 +6,9 @@ linker = "ldproxy"
 runner = "espflash flash --before default-reset --after hard-reset --monitor"
 rustflags = [
     "-C", "link-arg=-Wl,--defsym=esp_idf_sys_entry_point=main",
+    # Multiple TUs each emit strupr/__vc_strupr with external linkage (fpermissive+string.h conflict).
+    # All copies are identical so accepting the first definition is safe.
+    "-C", "link-arg=-Wl,--allow-multiple-definition",
 ]
 
 [unstable]
