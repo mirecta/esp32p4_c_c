@@ -44,7 +44,6 @@ extern "C" void ppa_set_palette(const uint8_t* rgb6)
         if (rgb6[i*3] || rgb6[i*3+1] || rgb6[i*3+2]) { all_zero = false; break; }
     }
     if (all_zero) {
-        printf("[pal] skipping all-zero palette, keeping last valid\n");
         return;
     }
 

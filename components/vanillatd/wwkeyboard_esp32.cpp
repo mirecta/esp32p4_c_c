@@ -56,13 +56,7 @@ static WWKeyboardClassESP32* s_keyboard_esp32 = nullptr;
 
 extern "C" void inject_mouse_message(unsigned short vk_key, int x, int y, bool release)
 {
-    if (!release) {
-        static int s_click_log = 0;
-        if (s_click_log < 20) {
-            s_click_log++;
-            printf("[click] vk=0x%02X x=%d y=%d\n", vk_key, x, y);
-        }
-    }
+    (void)release;
     if (s_keyboard_esp32)
         s_keyboard_esp32->Inject_Mouse(vk_key, x, y, release);
 }

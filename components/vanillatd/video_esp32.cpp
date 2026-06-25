@@ -105,10 +105,7 @@ static int s_cursor_hotx = 0, s_cursor_hoty = 0;
 void Set_Video_Cursor(void* cursor, int w, int h, int hotx, int hoty)
 {
     static bool first = true;
-    if (first) {
-        printf("[vid] Set_Video_Cursor first call: %p %dx%d hot=%d,%d\n", cursor, w, h, hotx, hoty);
-        first = false;
-    }
+    first = false;
     s_cursor_data = (const uint8_t*)cursor;
     s_cursor_w    = w;
     s_cursor_h    = h;
@@ -132,8 +129,6 @@ public:
     VideoSurfaceESP32(int w, int h, GBC_Enum flags) : w(w), h(h), visible(flags & GBC_VISIBLE)
     {
         data = new uint8_t[w * h]();
-        if (visible)
-            printf("[video] front surface %dx%d\n", w, h);
     }
 
     virtual ~VideoSurfaceESP32() { delete[] data; }
@@ -180,8 +175,7 @@ static VideoSurfaceESP32* front_surface = nullptr;
 void Video_Render_Frame()
 {
     static int frame_count = 0;
-    if (++frame_count <= 5 || frame_count % 100 == 0)
-        printf("[vid] Video_Render_Frame #%d\n", frame_count);
+    ++frame_count;
     if (!front_surface || !g_physfb) return;
 
     // Overlay the software cursor into the 8bpp surface before PPA conversion.
